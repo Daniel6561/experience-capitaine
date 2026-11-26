@@ -1,0 +1,1135 @@
+55<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Expérience Capitaine — Initiation Navigation | Nemyoo</title>
+<style>
+  /* ===== RESET & BASE ===== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #1a1a1a;
+    line-height: 1.6;
+    background: #fff;
+    font-size: 16px;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ===== COULEURS NEMYOO ===== */
+  :root {
+    --primaire: #0B3D91;
+    --secondaire: #1B6CA8;
+    --tertiaire: #C46A00;
+    --fond-clair: #F7FAFD;
+    --fond-tres-clair: #EAF1FB;
+    --succes: #2E7D32;
+    --texte: #1A1A1A;
+    --texte-secondaire: #777777;
+  }
+
+  /* ===== HEADER AVEC IMAGE DE FOND ===== */
+  .header {
+    background: 
+      linear-gradient(rgba(11, 61, 145, 0.75), rgba(11, 61, 145, 0.75)),
+      url('images/image_284b1e53.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #fff;
+    padding: 60px 20px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header .badge {
+    display: inline-block;
+    background: var(--tertiaire);
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .header h1 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    z-index: 1;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+  }
+  .header h1 .highlight {
+    color: #FFD700;
+  }
+  .header .subtitle {
+    font-size: 20px;
+    opacity: 0.95;
+    max-width: 700px;
+    margin: 0 auto 30px;
+    font-weight: 400;
+    position: relative;
+    z-index: 1;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+  }
+  .header .cta-top {
+    display: inline-block;
+    background: var(--tertiaire);
+    color: #fff;
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(196, 106, 0, 0.4);
+    position: relative;
+    z-index: 1;
+  }
+  .header .cta-top:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(196, 106, 0, 0.6);
+  }
+  .header .sub-cta {
+    display: block;
+    margin-top: 15px;
+    font-size: 13px;
+    opacity: 0.9;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== SECTION ===== */
+  .section {
+    padding: 70px 20px;
+  }
+  .section.alt {
+    background: var(--fond-clair);
+  }
+  .section-title {
+    text-align: center;
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--primaire);
+    margin-bottom: 15px;
+    line-height: 1.3;
+  }
+  .section-subtitle {
+    text-align: center;
+    font-size: 18px;
+    color: var(--texte-secondaire);
+    margin-bottom: 50px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ===== PROFILS ===== */
+  .profiles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto 50px;
+  }
+  .profile-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border-bottom: 4px solid var(--secondaire);
+    transition: transform 0.2s;
+  }
+  .profile-card:hover {
+    transform: translateY(-5px);
+  }
+  .profile-card .profile-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+  }
+  .profile-card h4 {
+    font-size: 16px;
+    color: var(--primaire);
+    margin-bottom: 8px;
+  }
+  .profile-card p {
+    font-size: 13px;
+    color: var(--texte-secondaire);
+    line-height: 1.5;
+  }
+
+  /* ===== PROBLÈME ===== */
+  .problem-box {
+    background: #FFF9E6;
+    border-left: 5px solid var(--tertiaire);
+    padding: 30px;
+    border-radius: 8px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .problem-box p {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: var(--texte);
+  }
+  .problem-box p:last-child { margin-bottom: 0; }
+  .problem-box strong { color: var(--tertiaire); }
+
+  /* ===== SOLUTION ===== */
+  .solution-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .solution-text h3 {
+    font-size: 28px;
+    color: var(--primaire);
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+  .solution-text p {
+    font-size: 17px;
+    margin-bottom: 15px;
+    color: var(--texte);
+  }
+  .solution-text .highlight {
+    background: var(--fond-tres-clair);
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--secondaire);
+    margin-top: 20px;
+  }
+  .solution-text .highlight strong {
+    color: var(--primaire);
+  }
+  .solution-visual {
+    background: linear-gradient(135deg, var(--primaire) 0%, var(--secondaire) 100%);
+    border-radius: 16px;
+    padding: 40px 30px;
+    color: #fff;
+    text-align: center;
+  }
+  .solution-visual .icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+  }
+  .solution-visual h4 {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+  .solution-visual p {
+    font-size: 15px;
+    opacity: 0.9;
+  }
+
+  /* ===== CE QUE VOUS OBTENEZ ===== */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .stack-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border-top: 4px solid var(--secondaire);
+    transition: transform 0.2s;
+  }
+  .stack-card:hover {
+    transform: translateY(-5px);
+  }
+  .stack-card .card-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+  }
+  .stack-card h4 {
+    font-size: 18px;
+    color: var(--primaire);
+    margin-bottom: 10px;
+  }
+  .stack-card p {
+    font-size: 14px;
+    color: var(--texte-secondaire);
+    line-height: 1.6;
+  }
+  .stack-card .value {
+    display: inline-block;
+    background: var(--fond-tres-clair);
+    color: var(--secondaire);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 12px;
+  }
+  .stack-card.bonus {
+    border-top-color: var(--tertiaire);
+  }
+  .stack-card.bonus .value {
+    background: #FFF9E6;
+    color: var(--tertiaire);
+  }
+  .stack-card.success {
+    border-top-color: var(--succes);
+  }
+  .stack-card.success .value {
+    background: #E8F5E9;
+    color: var(--succes);
+  }
+
+  /* ===== DISCOURS FONDATEUR ===== */
+  .founder-section {
+    background: linear-gradient(135deg, var(--primaire) 0%, var(--secondaire) 100%);
+    color: #fff;
+    padding: 60px 20px;
+  }
+  .founder-content {
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 40px;
+  }
+  .founder-content .quote-icon {
+    font-size: 60px;
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .founder-content h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #FFD700;
+  }
+  .founder-content p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    opacity: 0.95;
+  }
+  .founder-content p:last-child {
+    margin-bottom: 0;
+  }
+  .founder-content .signature {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    font-style: italic;
+    font-size: 15px;
+  }
+  .founder-content .signature strong {
+    display: block;
+    font-style: normal;
+    font-size: 17px;
+    color: #FFD700;
+    margin-top: 5px;
+  }
+
+  /* ===== SESSIONS INAUGURALES ===== */
+  .inaugural-section {
+    background: #FFF9E6;
+    border: 3px solid var(--tertiaire);
+    border-radius: 16px;
+    padding: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .inaugural-section .inaugural-icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+  }
+  .inaugural-section h3 {
+    font-size: 24px;
+    color: var(--tertiaire);
+    margin-bottom: 20px;
+  }
+  .inaugural-section p {
+    font-size: 17px;
+    color: var(--texte);
+    line-height: 1.8;
+    margin-bottom: 15px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .inaugural-section p:last-child {
+    margin-bottom: 0;
+  }
+  .inaugural-section .highlight {
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-weight: 600;
+    color: var(--tertiaire);
+    display: inline-block;
+  }
+
+  /* ===== LIEU ===== */
+  .location-box {
+    background: var(--fond-tres-clair);
+    border-left: 5px solid var(--secondaire);
+    padding: 30px;
+    border-radius: 8px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .location-box h3 {
+    font-size: 22px;
+    color: var(--primaire);
+    margin-bottom: 20px;
+  }
+  .location-box .location-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  .location-box .location-item:last-child {
+    margin-bottom: 0;
+  }
+  .location-box .location-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+  .location-box .location-text strong {
+    display: block;
+    color: var(--primaire);
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  .location-box .location-text span {
+    font-size: 15px;
+    color: var(--texte);
+  }
+
+  /* ===== GARANTIE ===== */
+  .guarantee-box {
+    background: #E8F5E9;
+    border: 3px solid var(--succes);
+    border-radius: 16px;
+    padding: 40px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .guarantee-box .icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+  }
+  .guarantee-box h3 {
+    font-size: 26px;
+    color: var(--succes);
+    margin-bottom: 15px;
+  }
+  .guarantee-box p {
+    font-size: 17px;
+    color: var(--texte);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+  .guarantee-box p + p {
+    margin-top: 15px;
+  }
+  .guarantee-box .highlight {
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-weight: 600;
+    color: var(--succes);
+  }
+
+  /* ===== PRIX ===== */
+  .pricing-card {
+    background: #fff;
+    border-radius: 20px;
+    max-width: 650px;
+    margin: 0 auto;
+    box-shadow: 0 10px 40px rgba(11, 61, 145, 0.15);
+    overflow: hidden;
+  }
+  .pricing-header {
+    background: var(--primaire);
+    color: #fff;
+    padding: 40px 30px;
+    text-align: center;
+  }
+  .pricing-header .label {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.8;
+    margin-bottom: 10px;
+  }
+  .pricing-header .price {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .pricing-header .price .currency {
+    font-size: 24px;
+    font-weight: 600;
+    vertical-align: top;
+  }
+  .pricing-header .old-price {
+    font-size: 18px;
+    opacity: 0.7;
+    text-decoration: line-through;
+    margin-top: 10px;
+  }
+  .pricing-header .note {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-top: 10px;
+  }
+  .pricing-body {
+    padding: 40px 30px;
+  }
+  .pricing-body ul {
+    list-style: none;
+    margin-bottom: 30px;
+  }
+  .pricing-body ul li {
+    padding: 12px 0 12px 30px;
+    position: relative;
+    font-size: 16px;
+    border-bottom: 1px solid var(--fond-tres-clair);
+  }
+  .pricing-body ul li:last-child { border-bottom: none; }
+  .pricing-body ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    color: var(--succes);
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .pricing-body .cta {
+    display: block;
+    background: var(--tertiaire);
+    color: #fff;
+    padding: 18px;
+    text-align: center;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(196, 106, 0, 0.4);
+  }
+  .pricing-body .cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(196, 106, 0, 0.6);
+  }
+  .pricing-body .guarantee-note {
+    text-align: center;
+    font-size: 13px;
+    color: var(--texte-secondaire);
+    margin-top: 20px;
+  }
+  .pricing-body .payment-note {
+    text-align: center;
+    font-size: 13px;
+    color: var(--succes);
+    font-weight: 600;
+    margin-top: 8px;
+    background: #E8F5E9;
+    padding: 8px 12px;
+    border-radius: 6px;
+  }
+
+  /* ===== FAQ ===== */
+  .faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .faq-item {
+    background: #fff;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    overflow: hidden;
+  }
+  .faq-question {
+    padding: 20px 25px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--primaire);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s;
+  }
+  .faq-question:hover {
+    background: var(--fond-tres-clair);
+  }
+  .faq-question .icon {
+    font-size: 24px;
+    color: var(--secondaire);
+    transition: transform 0.3s;
+  }
+  .faq-answer {
+    padding: 0 25px 20px;
+    font-size: 15px;
+    color: var(--texte);
+    line-height: 1.7;
+  }
+
+  /* ===== URGENCE ===== */
+  .urgency-banner {
+    background: var(--tertiaire);
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .urgency-banner strong {
+    font-size: 22px;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  /* ===== CTA FINAL ===== */
+  .cta-final {
+    background: linear-gradient(135deg, var(--primaire) 0%, var(--secondaire) 100%);
+    color: #fff;
+    padding: 80px 20px;
+    text-align: center;
+  }
+  .cta-final h2 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+  .cta-final p {
+    font-size: 18px;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto 30px;
+  }
+  .cta-final .cta {
+    display: inline-block;
+    background: var(--tertiaire);
+    color: #fff;
+    padding: 18px 50px;
+    border-radius: 50px;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(196, 106, 0, 0.5);
+  }
+  .cta-final .cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(196, 106, 0, 0.7);
+  }
+  .cta-final .contact {
+    margin-top: 30px;
+    font-size: 16px;
+    opacity: 0.9;
+  }
+  .cta-final .contact strong {
+    display: block;
+    font-size: 22px;
+    margin-top: 5px;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: #1a1a1a;
+    color: #aaa;
+    padding: 30px 20px;
+    text-align: center;
+    font-size: 13px;
+  }
+  .footer strong {
+    color: #fff;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .header h1 { font-size: 28px; }
+    .header .subtitle { font-size: 16px; }
+    .section-title { font-size: 26px; }
+    .solution-grid { grid-template-columns: 1fr; }
+    .pricing-header .price { font-size: 42px; }
+    .cta-final h2 { font-size: 26px; }
+    .founder-content { padding: 25px; }
+    .founder-content h2 { font-size: 20px; }
+    .location-box .location-item { flex-direction: column; gap: 8px; }
+    .inaugural-section { padding: 25px; }
+    .inaugural-section h3 { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- HEADER ==================================================== -->
+<!-- ============================================================ -->
+<div class="header">
+  <div class="container">
+    <span class="badge">🚤 Sessions d'immersion nautique — Samedis</span>
+    <h1>Devenez <span class="highlight">Capitaine de votre propre bateau</span> au Bénin</h1>
+    <p class="subtitle">La journée d'immersion qui transforme votre regard sur la navigation et vous ouvre les portes du parcours d'obtention du permis bateau béninois.</p>
+    <br>
+    <a href="#reserver" class="cta-top">Demander ma date d'embarquement →</a>
+    <span class="sub-cta">Pré-inscription gratuite en 1 minute · Un conseiller vous contacte pour attribuer votre date</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PROFILS (3 PROFILS) ======================================== -->
+<!-- ============================================================ -->
+<div class="section alt">
+  <div class="container">
+    <h2 class="section-title">À qui s'adresse L'Expérience Capitaine ?</h2>
+    <p class="section-subtitle">Si vous vous reconnaissez dans l'un de ces profils, cette journée est pour vous.</p>
+
+    <div class="profiles-grid">
+      <div class="profile-card">
+        <div class="profile-icon">🔍</div>
+        <h4>Vous aimez la découverte</h4>
+        <p>Vous êtes curieux, vous aimez apprendre, comprendre, essayer. La navigation est un univers à explorer, et vous voulez en faire partie.</p>
+      </div>
+      <div class="profile-card">
+        <div class="profile-icon">🌊</div>
+        <h4>Vous cherchez la reconnexion à la nature</h4>
+        <p>Vous avez besoin de vous retrouver, de respirer, de sentir l'eau et le vent. La lagune est un espace où l'on se reconnecte à soi et à la nature.</p>
+      </div>
+      <div class="profile-card">
+        <div class="profile-icon">🏆</div>
+        <h4>Vous aimez relever de nouveaux défis</h4>
+        <p>Vous cherchez à vous dépasser, à apprendre quelque chose de nouveau, à repousser vos limites. La navigation est un défi à votre mesure.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PROBLÈME =================================================== -->
+<!-- ============================================================ -->
+<div class="section">
+  <div class="container">
+    <h2 class="section-title">Vous rêvez de naviguer, mais...</h2>
+    <p class="section-subtitle">Vous ne savez pas par où commencer.</p>
+
+    <div class="problem-box">
+      <p>❓ <strong>« Par où commencer ? »</strong> — La navigation semble réservée à une élite.</p>
+      <p>❓ <strong>« Est-ce que c'est fait pour moi ? »</strong> — Vous n'avez jamais pris les commandes d'un bateau.</p>
+      <p>❓ <strong>« Combien ça coûte vraiment ? »</strong> — Les parcours semblent longs et coûteux.</p>
+      <p>❓ <strong>« Est-ce que je vais aimer ? »</strong> — Vous hésitez à vous engager sans essayer.</p>
+      <p>❓ <strong>« J'ai peur de l'eau »</strong> — L'appréhension vous bloque, même si l'envie est là.</p>
+      <p>❓ <strong>« Je ne trouve pas d'encadrement »</strong> — Vous ne savez pas à qui vous fier pour apprendre en sécurité.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SOLUTION =================================================== -->
+<!-- ============================================================ -->
+<div class="section alt">
+  <div class="container">
+    <h2 class="section-title">Voici la solution : L'Expérience Capitaine</h2>
+    <p class="section-subtitle">Une immersion d'une journée pour découvrir, essayer et décider.</p>
+
+    <div class="solution-grid">
+      <div class="solution-text">
+        <h3>Ce n'est pas une formation. C'est une expérience.</h3>
+        <p>En une journée, vous allez :</p>
+        <p>✅ Comprendre les bases de la navigation</p>
+        <p>✅ Prendre les commandes d'un bateau à moteur</p>
+        <p>✅ Découvrir la navigation comme jamais</p>
+        <p>✅ Savoir si la navigation est faite pour vous</p>
+        <div class="highlight">
+          <strong>Notre promesse :</strong> À la fin de la journée, vous saurez exactement si vous voulez devenir capitaine — et comment y arriver.
+        </div>
+      </div>
+      <div class="solution-visual">
+        <div class="icon">🚤</div>
+        <h4>1 journée · Session de pratique à la barre</h4>
+        <p>Théorie simplifiée + pratique encadrée + orientation vers le parcours d'obtention du permis bateau béninois</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LIEU DE LA JOURNÉE ======================================== -->
+<!-- ============================================================ -->
+<div class="section">
+  <div class="container">
+    <h2 class="section-title">Où se déroule la journée ?</h2>
+    <p class="section-subtitle">Un cadre unique, entre théorie en plein air et pratique sur la lagune côtière.</p>
+
+    <div class="location-box">
+      <h3>📍 Lagune côtière d'Adounko</h3>
+
+      <div class="location-item">
+        <div class="location-icon">📚</div>
+        <div class="location-text">
+          <strong>Théorie en plein air</strong>
+          <span>En plein air, près de la lagune côtière d'Adounko. Un cadre calme et propice à l'apprentissage, à proximité immédiate du plan d'eau.</span>
+        </div>
+      </div>
+
+      <div class="location-item">
+        <div class="location-icon">🚤</div>
+        <div class="location-text">
+          <strong>Pratique</strong>
+          <span>Sur la lagune côtière d'Adounko. Un plan d'eau abrité, idéal pour les premières manœuvres : démarrer, tourner, accoster en toute sécurité.</span>
+        </div>
+      </div>
+
+      <div class="location-item">
+        <div class="location-icon">📍</div>
+        <div class="location-text">
+          <strong>Accès</strong>
+          <span>Le lieu exact et les instructions d'accès vous seront communiqués après inscription.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CE QUE VOUS OBTENEZ (STACKING) ============================ -->
+<!-- ============================================================ -->
+<div class="section alt">
+  <div class="container">
+    <h2 class="section-title">Tout ce que vous obtenez</h2>
+    <p class="section-subtitle">Une valeur réelle de plus de 130 000 F, pour seulement 55 000 F.</p>
+
+    <div class="stack-grid">
+
+      <div class="stack-card">
+        <div class="card-icon">📚</div>
+        <h4>Formation théorique complète</h4>
+        <p>Module d'introduction à la navigation : vocabulaire, types d'embarcations, zones navigables, météo et conditions d'eau.</p>
+        <span class="value">Valeur : 25 000 F</span>
+      </div>
+
+      <div class="stack-card">
+        <div class="card-icon">🚤</div>
+        <h4>Session de pratique à la barre</h4>
+        <p>Prise en main réelle d'un bateau à moteur avec des exercices à réaliser : démarrer, tourner, accoster. Encadré par un moniteur professionnel.</p>
+        <span class="value">Valeur : 40 000 F</span>
+      </div>
+
+      <div class="stack-card">
+        <div class="card-icon">📖</div>
+        <h4>Le Kit du Futur Capitaine</h4>
+        <p>Livret PDF avec le vocabulaire du marin, la carte simplifiée des zones à éviter, et les conseils pour bien débuter.</p>
+        <span class="value">Valeur : 15 000 F</span>
+      </div>
+
+      <div class="stack-card bonus">
+        <div class="card-icon">🎁</div>
+        <h4>BONUS : Vidéo souvenir</h4>
+        <p>Un vidéaste professionnel filme votre passage à la barre. Un souvenir inoubliable à partager avec vos proches.</p>
+        <span class="value">Valeur : 30 000 F</span>
+      </div>
+
+      <div class="stack-card bonus">
+        <div class="card-icon">🤝</div>
+        <h4>BONUS : Orientation personnalisée</h4>
+        <p>En fin de journée, nous vous orientons vers le parcours d'obtention du permis bateau béninois si vous souhaitez continuer.</p>
+        <span class="value">Valeur : 20 000 F</span>
+      </div>
+
+      <div class="stack-card success">
+        <div class="card-icon">📜</div>
+        <h4>Attestation de participation</h4>
+        <p>Bien que cette journée ne soit pas certifiante, vous recevez une <strong>attestation de participation</strong> officielle Nemyoo, qui témoigne de votre initiation à la navigation.</p>
+        <span class="value">Inclus</span>
+      </div>
+
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; font-size: 18px; color: var(--texte-secondaire);">
+      <strong style="color: var(--primaire); font-size: 24px;">Valeur totale : 130 000 F</strong><br>
+      <span style="color: var(--tertiaire); font-weight: 700;">Votre prix : 55 000 F seulement</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DISCOURS FONDATEUR ======================================== -->
+<!-- ============================================================ -->
+<div class="founder-section">
+  <div class="container">
+    <div class="founder-content">
+      <div class="quote-icon">«</div>
+      <h2>Pourquoi Nemyoo ?</h2>
+
+      <p><strong>Parce que la navigation est une expérience qui transforme.</strong> Elle nous sort de notre quotidien, nous met face à l'eau, au vent, à l'horizon. Elle nous apprend à anticiper, à nous concentrer, à lâcher prise. Et pourtant, beaucoup de personnes qui en rêvent n'osent pas franchir le pas.</p>
+
+      <p><strong>Ce qui les bloque ? Le manque d'information et d'accompagnement.</strong> Beaucoup ignorent les dispositions réglementaires qui encadrent la navigation de plaisance. Ils ne savent pas comment se préparer, à qui s'adresser, ni comment se lancer sereinement.</p>
+
+      <p>Nous avons constaté que ce n'est pas le désir qui manque. C'est le point de départ. Un cadre clair, rassurant, où l'on peut poser ses questions, essayer, et comprendre — sans se sentir jugé.</p>
+
+      <p><strong>C'est ce point de départ que Nemyoo offre.</strong> L'Expérience Capitaine est une première étape concrète : une journée pour découvrir la navigation, prendre les commandes d'un bateau à moteur, et comprendre les règles essentielles. Une journée pour transformer une envie en expérience, et une expérience en projet.</p>
+
+      <p>Notre mission est de <strong>rendre chacun souverain sur l'eau</strong> : que vous puissiez découvrir la navigation, comprendre les règles, et savoir comment vous mettre en conformité, en toute connaissance de cause. Nous croyons que la meilleure façon d'avancer, c'est de commencer — avec un accompagnement clair, honnête et sécurisé.</p>
+
+      <p><strong>Vous n'avez pas besoin d'être expert pour commencer. Vous avez juste besoin d'un premier pas.</strong> L'Expérience Capitaine est ce premier pas.</p>
+
+      <div class="signature">
+        Daniel KOUMASSEGBO
+        <strong>Consultant — NeMyOo</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SESSIONS INAUGURALES ====================================== -->
+<!-- ============================================================ -->
+<div class="section">
+  <div class="container">
+    <h2 class="section-title">Sessions Inaugurales sur la Lagune d'Adounko</h2>
+    <p class="section-subtitle">Une opportunité unique de faire partie des pionniers.</p>
+
+    <div class="inaugural-section">
+      <div class="inaugural-icon">🌟</div>
+      <h3>Nous ouvrons nos premières sessions officielles</h3>
+      <p>Nous ouvrons actuellement nos <strong>premières sessions officielles</strong> de L'Expérience Capitaine sur le site d'Adounko.</p>
+      <p>En rejoignant l'un de nos <strong>premiers groupes de 12 participants</strong>, vous bénéficiez d'un <strong>encadrement ultra-personnalisé</strong> par notre équipe fondatrice — et vous faites partie des <strong>pionniers</strong> à tester ce format inédit au Bénin.</p>
+      <div class="highlight">12 places par session · Encadrement personnalisé · Format inédit au Bénin</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- GARANTIE =================================================== -->
+<!-- ============================================================ -->
+<div class="section alt">
+  <div class="container">
+    <h2 class="section-title">Notre garantie : la Garantie de Résultat</h2>
+    <p class="section-subtitle">Nous nous engageons sur votre progression.</p>
+
+    <div class="guarantee-box">
+      <div class="icon">🎯</div>
+      <h3>Garantie de Résultat</h3>
+      <p>Nous nous engageons à vous accompagner dans l'acquisition des <strong>3 gestes fondamentaux</strong> : <strong>démarrer, tourner, accoster</strong>.</p>
+      <p>Si, à l'issue de la journée, vous n'avez pas acquis l'ensemble de ces 3 gestes, <strong>nous vous offrons une deuxième séance de pratique</strong>, lors d'une séance suivante, sous 60 jours.</p>
+      <div class="highlight">Votre progression compte pour nous.</div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<iframe data-tally-src="https://tally.so/embed/aOdBey?alignLeft=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="458" frameborder="0" marginheight="0" marginwidth="0" title="Demander ma date d&#x27;embarquement"></iframe>
+<script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
+
+
+<!-- ============================================================ -->
+<!-- PRIX ======================================================= -->
+<!-- ============================================================ -->
+<div class="section" id="reserver">
+  <div class="container">
+    <h2 class="section-title">Demander votre date pour la prochaine session</h2>
+    <p class="section-subtitle">Sessions d'immersion nautique — Les samedis · 12 places par session · Dates annoncées lors de votre entretien.</p>
+
+    <div class="pricing-card">
+      <div class="pricing-header">
+        <div class="label">L'Expérience Capitaine</div>
+        <div class="price"><span class="currency">F</span>55 000</div>
+        <div class="old-price">Valeur réelle : 130 000 F</div>
+        <div class="note">Par participant · Session du samedi · Lagune d'Adounko</div>
+      </div>
+      <div class="pricing-body">
+        <ul>
+          <li>Théorie complète (Module 1 — Navigation)</li>
+          <li>6 exercices préparatoires</li>
+          <li>Session de pratique à la barre avec exercices (démarrer, tourner, accoster)</li>
+          <li>Kit du Futur Capitaine (PDF)</li>
+          <li>Vidéo souvenir professionnelle</li>
+          <li>Attestation de participation Nemyoo</li>
+          <li>Orientation vers le parcours d'obtention du permis bateau béninois</li>
+          <li>Garantie de Résultat (2ᵉ séance de pratique offerte si les 3 gestes ne sont pas acquis, sous 60 jours)</li>
+        </ul>
+
+        <a href="https://wa.me/2290144919938?text=Bonjour%2C%20je%20souhaite%20demander%20ma%20date%20d%27embarquement%20pour%20la%20prochaine%20session%20de%20L%27Exp%C3%A9rience%20Capitaine." class="cta">Demander ma date d'embarquement →</a>
+
+        <p class="guarantee-note">🎯 Garantie de Résultat · Pré-inscription gratuite · Un conseiller vous contacte</p>
+        <p class="payment-note">💳 Le règlement de 55 000 F se fait après confirmation de votre date</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- FAQ ======================================================== -->
+<!-- ============================================================ -->
+<div class="section alt">
+  <div class="container">
+    <h2 class="section-title">Questions fréquentes</h2>
+    <p class="section-subtitle">Tout ce que vous devez savoir avant de réserver.</p>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Est-ce que je dois savoir nager ?
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Non, la natation n'est pas obligatoire. La pratique se fait sur un bateau à moteur, encadrée par un moniteur professionnel. Des gilets de sauvetage sont fournis pour tous les participants.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Est-ce une formation certifiante ?
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Non. L'Expérience Capitaine est une <strong>journée de découverte et d'accompagnement</strong>. Elle ne délivre pas de certification. En revanche, vous recevez une <strong>attestation de participation</strong> Nemyoo, et nous vous orientons vers le parcours d'obtention du permis bateau béninois si vous souhaitez continuer.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Où se déroule la journée ?
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-answer">
+          La théorie se déroule <strong>en plein air, près de la lagune côtière d'Adounko</strong>. La pratique se fait <strong>sur la lagune côtière d'Adounko</strong>, un plan d'eau abrité idéal pour les premières manœuvres. Le lieu exact vous sera communiqué après inscription.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Comment se déroule la pratique à la barre ?
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-answer">
+          La pratique se déroule sous forme d'une <strong>session avec des exercices à réaliser à la barre</strong>, encadrée par un moniteur professionnel. Vous découvrirez les sensations de la conduite et les premières manœuvres (démarrer, tourner, accoster). L'objectif est de vous familiariser avec le bateau à votre rythme, en toute sécurité.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Que se passe-t-il si je n'acquiers pas les 3 gestes ?
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Nous offrons une <strong>Garantie de Résultat</strong>. Si, à l'issue de la journée, vous n'avez pas acquis les 3 gestes fondamentaux (démarrer, tourner, accoster), nous vous offrons une <strong>deuxième séance de pratique</strong>, lors d'une séance suivante, sous 60 jours. Votre progression est notre engagement.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Comment réserver ?
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Cliquez sur le bouton « Demander ma date d'embarquement » ou contactez-nous directement sur WhatsApp au <strong>+229 01 44 91 99 38</strong>. Nous vous confirmerons votre place et vous enverrons les informations pratiques. Les dates des sessions sont annoncées lors de votre entretien avec un conseiller. <strong>Le règlement de 55 000 F se fait après confirmation de votre date.</strong>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- URGENCE =================================================== -->
+<!-- ============================================================ -->
+<div class="urgency-banner">
+  <strong>⏳ Sessions du samedi — 12 places par session</strong>
+  Pré-inscription gratuite · Un conseiller vous contacte pour attribuer votre date
+</div>
+
+<!-- ============================================================ -->
+<!-- CTA FINAL ================================================= -->
+<!-- ============================================================ -->
+<div class="cta-final">
+  <div class="container">
+    <h2>Prêt à prendre les commandes ?</h2>
+    <p>Rejoignez une session de L'Expérience Capitaine et découvrez la navigation comme jamais, sur la lagune côtière d'Adounko.</p>
+    <a href="https://wa.me/2290144919938?text=Bonjour%2C%20je%20souhaite%20demander%20ma%20date%20d%27embarquement%20pour%20la%20prochaine%20session%20de%20L%27Exp%C3%A9rience%20Capitaine." class="cta">Demander ma date d'embarquement →</a>
+    <div class="contact">
+      Ou contactez-nous directement sur WhatsApp
+      <strong>+229 01 44 91 99 38</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- FOOTER ==================================================== -->
+<!-- ============================================================ -->
+<div class="footer">
+  <div class="container">
+    <strong>Nemyoo — Accompagnement Nautique</strong><br>
+    Cotonou, Bénin · +229 01 44 91 99 38<br><br>
+    <span style="font-size: 11px; opacity: 0.7;">© 2026 Nemyoo. Tous droits réservés.</span>
+  </div>
+</div>
+
+<script>
+  // FAQ Accordion
+  document.querySelectorAll('.faq-question').forEach(function(question) {
+    question.addEventListener('click', function() {
+      var answer = this.nextElementSibling;
+      var icon = this.querySelector('.icon');
+      if (answer.style.display === 'block') {
+        answer.style.display = 'none';
+        icon.textContent = '+';
+      } else {
+        answer.style.display = 'block';
+        icon.textContent = '−';
+      }
+    });
+  });
+
+  // Initialiser les réponses fermées
+  document.querySelectorAll('.faq-answer').forEach(function(answer) {
+    answer.style.display = 'none';
+  });
+</script>
+
+</body>
+</html>
