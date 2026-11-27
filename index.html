@@ -474,22 +474,6 @@
     color: var(--succes);
   }
 
-  /* ===== TALLY FORM ===== */
-  .tally-wrapper {
-    max-width: 800px;
-    margin: 0 auto;
-    background: #fff;
-    border-radius: 16px;
-    padding: 20px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-  }
-  .tally-wrapper iframe {
-    display: block;
-    width: 100%;
-    border: none;
-    border-radius: 8px;
-  }
-  
   /* ===== PRIX ===== */
   .pricing-card {
     background: #fff;
@@ -588,6 +572,65 @@
     background: #E8F5E9;
     padding: 8px 12px;
     border-radius: 6px;
+  }
+
+  /* ===== TALLY FORM ===== */
+  .tally-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  }
+  .tally-wrapper iframe {
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+  }
+
+  /* ===== MODE FOCUS FORMULAIRE ===== */
+  body.focus-mode > *:not(#tally-section) {
+    opacity: 0.35;
+    filter: blur(1px);
+    transition: opacity 0.3s ease, filter 0.3s ease;
+    pointer-events: none;
+  }
+  body.focus-mode #tally-section {
+    position: relative;
+    z-index: 9999;
+  }
+  body.focus-mode .tally-wrapper {
+    box-shadow: 0 0 0 4px rgba(196, 106, 0, 0.6), 0 10px 40px rgba(11, 61, 145, 0.25);
+    transform: scale(1.01);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  body.focus-mode #tally-section .container {
+    pointer-events: auto;
+  }
+  .focus-exit {
+    display: none;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+  body.focus-mode .focus-exit {
+    display: block;
+  }
+  .focus-exit button {
+    background: #fff;
+    color: var(--primaire);
+    border: 2px solid var(--primaire);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .focus-exit button:hover {
+    background: var(--primaire);
+    color: #fff;
   }
 
   /* ===== FAQ ===== */
@@ -734,7 +777,7 @@
 </div>
 
 <!-- ============================================================ -->
-<!-- PROFILS (3 PROFILS) ======================================== -->
+<!-- PROFILS ==================================================== -->
 <!-- ============================================================ -->
 <div class="section alt">
   <div class="container">
@@ -848,7 +891,7 @@
 </div>
 
 <!-- ============================================================ -->
-<!-- CE QUE VOUS OBTENEZ (STACKING) ============================ -->
+<!-- CE QUE VOUS OBTENEZ ====================================== -->
 <!-- ============================================================ -->
 <div class="section alt">
   <div class="container">
@@ -973,22 +1016,20 @@
   </div>
 </div>
 
-
-
-
-
 <!-- ============================================================ -->
-<!-- FORMULAIRE TALLY (avec marges) ============================ -->
+<!-- FORMULAIRE TALLY (avec marges et focus) ================== -->
 <!-- ============================================================ -->
-<div class="section">
+<div class="section" id="tally-section">
   <div class="container">
-    <div class="tally-wrapper">
+    <div class="focus-exit">
+      <button type="button" id="exit-focus">← Revenir à la page</button>
+    </div>
+    <div class="tally-wrapper" id="tally-wrapper">
       <iframe data-tally-src="https://tally.so/embed/aOdBey?alignLeft=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="458" frameborder="0" marginheight="0" marginwidth="0" title="Demander ma date d'embarquement"></iframe>
     </div>
   </div>
 </div>
 <script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
-
 
 <!-- ============================================================ -->
 <!-- PRIX ======================================================= -->
@@ -1017,7 +1058,7 @@
           <li>Garantie de Résultat (2ᵉ séance de pratique offerte si les 3 gestes ne sont pas acquis, sous 60 jours)</li>
         </ul>
 
-        <a href="https://wa.me/2290144919938?text=Bonjour%2C%20je%20souhaite%20demander%20ma%20date%20d%27embarquement%20pour%20la%20prochaine%20session%20de%20L%27Exp%C3%A9rience%20Capitaine." class="cta">Demander ma date d'embarquement →</a>
+        <a href="#tally-section" class="cta">Demander ma date d'embarquement →</a>
 
         <p class="guarantee-note">🎯 Garantie de Résultat · Pré-inscription gratuite · Un conseiller vous contacte</p>
         <p class="payment-note">💳 Le règlement de 55 000 F se fait après confirmation de votre date</p>
@@ -1115,7 +1156,7 @@
   <div class="container">
     <h2>Prêt à prendre les commandes ?</h2>
     <p>Rejoignez une session de L'Expérience Capitaine et découvrez la navigation comme jamais, sur la lagune côtière d'Adounko.</p>
-    <a href="https://wa.me/2290144919938?text=Bonjour%2C%20je%20souhaite%20demander%20ma%20date%20d%27embarquement%20pour%20la%20prochaine%20session%20de%20L%27Exp%C3%A9rience%20Capitaine." class="cta">Demander ma date d'embarquement →</a>
+    <a href="#tally-section" class="cta">Demander ma date d'embarquement →</a>
     <div class="contact">
       Ou contactez-nous directement sur WhatsApp
       <strong>+229 01 44 91 99 38</strong>
@@ -1154,6 +1195,63 @@
   document.querySelectorAll('.faq-answer').forEach(function(answer) {
     answer.style.display = 'none';
   });
+
+  // ===== MODE FOCUS FORMULAIRE TALLY =====
+  (function() {
+    var tallySection = document.getElementById('tally-section');
+    var tallyWrapper = document.getElementById('tally-wrapper');
+    var exitBtn = document.getElementById('exit-focus');
+    var body = document.body;
+
+    // 1. Activer le mode focus au clic sur les boutons de réservation
+    document.querySelectorAll('.cta-top, .pricing-body .cta, .cta-final .cta').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        body.classList.add('focus-mode');
+        tallySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // 2. Quitter le mode focus
+    function exitFocus() {
+      body.classList.remove('focus-mode');
+    }
+
+    if (exitBtn) {
+      exitBtn.addEventListener('click', exitFocus);
+    }
+
+    // 3. Quitter le mode focus avec la touche Échap
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && body.classList.contains('focus-mode')) {
+        exitFocus();
+      }
+    });
+
+    // 4. Quitter le mode focus si l'utilisateur clique en dehors du formulaire
+    document.addEventListener('click', function(e) {
+      if (!body.classList.contains('focus-mode')) return;
+      if (tallyWrapper && !tallyWrapper.contains(e.target) && e.target !== exitBtn) {
+        exitFocus();
+      }
+    });
+
+    // 5. Quitter le mode focus si l'utilisateur fait défiler hors du formulaire
+    window.addEventListener('scroll', function() {
+      if (!body.classList.contains('focus-mode')) return;
+      var rect = tallySection.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) {
+        exitFocus();
+      }
+    });
+
+    // 6. Quitter le mode focus à la soumission du formulaire Tally
+    window.addEventListener('message', function(e) {
+      if (e.data && e.data.event && e.data.event === 'Tally.FormSubmitted') {
+        exitFocus();
+      }
+    });
+  })();
 </script>
 
 </body>
